@@ -62,7 +62,7 @@ class SharedResources {
         }
         data = value;
         hasData = true;
-        System.out.println("Produced Value");
+        System.out.println("Produced Value " + value);
         notify();
     }
 

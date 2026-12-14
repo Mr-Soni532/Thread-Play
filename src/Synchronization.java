@@ -2,7 +2,7 @@
  * ==========================================================================
  *  05 · RACE CONDITION & synchronized
  *  Index → INDEX.md   |   Prev → ThreadMethods.java   |   Next → ThreadCommunication.java
- *
+ 
  *  ── DEFINITIONS ─────────────────────────────────────────────
  *  • Shared resource   → data used by multiple threads (Counter here).
  *  • Race condition    → result depends on thread timing → wrong output.
@@ -11,7 +11,7 @@
  *  • Monitor / intrinsic lock → every Java object has one built-in lock.
  *  • synchronized      → keyword that takes that lock → mutual exclusion.
  *  • Visibility        → whether one thread can SEE another's latest write.
- *
+ 
  *  ── KEY POINTS ──────────────────────────────────────────────
  *  • count++ is NOT atomic. It's 3 steps:  READ → ADD 1 → WRITE.
  *    Both threads read 5 → both write 6 → one update LOST.
@@ -25,7 +25,7 @@
  *    static synchronized   → locks Counter.class.
  *  • synchronized gives BOTH atomicity AND visibility.
  *  • a.join(); b.join(); → main waits, so final print is after both finish.
- *
+ 
  *  ── EDGE CASES / GOTCHAS ────────────────────────────────────
  *  ⚠ Integer is immutable → count++ creates a NEW object.
  *    Never do synchronized(count) → lock object keeps changing.
@@ -36,7 +36,7 @@
  *  ⚠ synchronized is reentrant → same thread can re-enter its own lock.
  *  ⚠ Never lock on String literals / boxed Integers → shared JVM-wide.
  *  ⚠ Small loop (e.g. 10) may "look" correct → race still exists.
- *
+  
  *  ── INTERVIEW QUESTIONS ─────────────────────────────────────
  *  Q1. What is a race condition? How to fix?
  *      → Unsafe concurrent access to shared data. Fix with
